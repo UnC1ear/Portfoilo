@@ -1,0 +1,286 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import WorkCard from '@/components/WorkCard.astro';
+import { t } from '@/i18n';
+import {
+  getActiveCategories,
+  getCategoryLabel,
+  getPublishedWorks,
+} from '@/lib/works';
+
+const works = await getPublishedWorks('manual');
+const activeCategories = getActiveCategories(works);
+const countTemplate = t('works.resultCount');
+---
+
+<BaseLayout title={t('works.pageTitle')} description={t('works.pageSubtitle')}>
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-16">
+    <header class="border-b border-border pb-8">
+      <h1 class="font-serif text-3xl font-semibold tracking-wide text-text sm:text-4xl">
+        {t('works.pageTitle')}
+      </h1>
+      <p class="mt-2 text-base text-text-muted">
+        {t('works.pageSubtitle')}
+      </p>
+    </header>
+
+    <!-- Controls: Category filter, Search, Sort -->
+    <section
+      aria-label={t('works.filterLabel')}
+      class="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"
+    >
+      <div
+        role="group"
+        aria-label={t('works.filterLabel')}
+        class="flex flex-wrap items-center gap-2"
+      >
+        <button
+          type="button"
+          data-filter-btn
+          data-category="all"
+          aria-pressed="true"
+          class="cursor-pointer rounded-full border border-border px-4 py-1.5 text-sm font-medium transition-colors aria-[pressed=true]:border-text aria-[pressed=true]:bg-text aria-[pressed=true]:text-bg aria-[pressed=false]:bg-bg-elevated aria-[pressed=false]:text-text-muted aria-[pressed=false]:hover:border-text/40 aria-[pressed=false]:hover:text-text"
+        >
+          {t('works.allCategories')}
+        </button>
+
+        {
+          activeCategories.map((cat) => (
+            <button
+              type="button"
+              data-filter-btn
+              data-category={cat.id}
+              aria-pressed="false"
+              class="cursor-pointer rounded-full border border-border px-4 py-1.5 text-sm font-medium transition-colors aria-[pressed=true]:border-text aria-[pressed=true]:bg-text aria-[pressed=true]:text-bg aria-[pressed=false]:bg-bg-elevated aria-[pressed=false]:text-text-muted aria-[pressed=false]:hover:border-text/40 aria-[pressed=false]:hover:text-text"
+            >
+              {cat.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="relative flex-1 sm:w-64">
+          <label for="works-search" class="sr-only">
+            {t('works.searchLabel')}
+          </label>
+          <input
+            id="works-search"
+            type="search"
+            placeholder={t('works.searchPlaceholder')}
+            class="w-full rounded-full border border-border bg-bg-elevated px-4 py-2 text-sm text-text placeholder:text-text-muted/70 focus:border-accent focus:outline-none"
+          />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="works-sort" class="sr-only">
+            {t('works.sortLabel')}
+          </label>
+          <select
+            id="works-sort"
+            aria-label={t('works.sortLabel')}
+            class="cursor-pointer rounded-full border border-border bg-bg-elevated px-4 py-2 text-sm text-text focus:border-accent focus:outline-none"
+          >
+            <option value="manual">{t('works.sortManual')}</option>
+            <option value="newest">{t('works.sortNewest')}</option>
+            <option value="oldest">{t('works.sortOldest')}</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <p
+      id="works-count"
+      aria-live="polite"
+      data-template={countTemplate}
+      class="mt-6 text-sm text-text-muted"
+    >
+      {countTemplate.replace('{count}', String(works.length))}
+    </p>
+
+    <!-- Works Grid -->
+    <ul id="works-grid" class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        works.map((work) => {
+          const searchHaystack = [
+            work.data.title,
+            work.data.summary,
+            getCategoryLabel(work.data.category),
+            ...work.data.tags,
+          ]
+            .join(' ')
+            .toLowerCase();
+
+          return (
+            <li
+              data-work-item
+              data-category={work.data.category}
+              data-tags={work.data.tags.join(',')}
+              data-title={work.data.title}
+              data-date={work.data.date.getTime()}
+              data-order={work.data.order}
+              data-search={searchHaystack}
+            >
+              <WorkCard work={work} showSummary={true} />
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <!-- Empty State -->
+    <div
+      id="works-empty"
+      hidden
+      class="mt-12 rounded-2xl border border-dashed border-border bg-bg-elevated/60 px-6 py-16 text-center"
+    >
+      <p class="font-serif text-xl font-semibold text-text">
+        {t('works.emptyTitle')}
+      </p>
+      <p class="mt-2 text-sm text-text-muted">
+        {t('works.emptyHint')}
+      </p>
+      <button
+        type="button"
+        id="works-reset"
+        class="mt-6 cursor-pointer rounded-full border border-border bg-bg-elevated px-5 py-2 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent"
+      >
+        {t('works.resetFilters')}
+      </button>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const grid = document.getElementById('works-grid');
+  const searchInput = document.getElementById('works-search') as HTMLInputElement | null;
+  const sortSelect = document.getElementById('works-sort') as HTMLSelectElement | null;
+  const countEl = document.getElementById('works-count');
+  const emptyEl = document.getElementById('works-empty');
+  const resetBtn = document.getElementById('works-reset');
+  const filterBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]'),
+  );
+  const items = Array.from(
+    document.querySelectorAll<HTMLLIElement>('[data-work-item]'),
+  );
+
+  const validCategories = new Set(
+    filterBtns.map((btn) => btn.dataset.category || 'all'),
+  );
+
+  let activeCategory = 'all';
+  let searchQuery = '';
+  let sortMode: 'manual' | 'newest' | 'oldest' = 'manual';
+
+  function readUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('category');
+    const q = params.get('q');
+    const sort = params.get('sort');
+
+    if (cat && validCategories.has(cat)) {
+      activeCategory = cat;
+    }
+    if (q) {
+      searchQuery = q;
+      if (searchInput) searchInput.value = q;
+    }
+    if (sort === 'manual' || sort === 'newest' || sort === 'oldest') {
+      sortMode = sort;
+      if (sortSelect) sortSelect.value = sort;
+    }
+  }
+
+  function syncUrlParams() {
+    const params = new URLSearchParams();
+    if (activeCategory !== 'all') params.set('category', activeCategory);
+    if (searchQuery.trim()) params.set('q', searchQuery.trim());
+    if (sortMode !== 'manual') params.set('sort', sortMode);
+
+    const qs = params.toString();
+    const nextUrl = qs
+      ? `${window.location.pathname}?${qs}`
+      : window.location.pathname;
+    window.history.replaceState(null, '', nextUrl);
+  }
+
+  function applyFiltersAndSort(updateUrl = true) {
+    // Update filter button pressed states
+    filterBtns.forEach((btn) => {
+      const cat = btn.dataset.category || 'all';
+      btn.setAttribute('aria-pressed', String(cat === activeCategory));
+    });
+
+    // Sort items
+    const sorted = [...items].sort((a, b) => {
+      const dateA = Number(a.dataset.date || '0');
+      const dateB = Number(b.dataset.date || '0');
+      const orderA = Number(a.dataset.order || '0');
+      const orderB = Number(b.dataset.order || '0');
+
+      if (sortMode === 'newest') return dateB - dateA;
+      if (sortMode === 'oldest') return dateA - dateB;
+      if (orderA !== orderB) return orderA - orderB;
+      return dateB - dateA;
+    });
+
+    const query = searchQuery.trim().toLowerCase();
+    let visibleCount = 0;
+
+    sorted.forEach((item) => {
+      const cat = item.dataset.category || '';
+      const haystack = item.dataset.search || '';
+      const matchesCat = activeCategory === 'all' || cat === activeCategory;
+      const matchesSearch = !query || haystack.includes(query);
+      const visible = matchesCat && matchesSearch;
+
+      item.hidden = !visible;
+      if (visible) visibleCount += 1;
+      grid?.appendChild(item);
+    });
+
+    if (countEl) {
+      const template = countEl.dataset.template || '{count}';
+      countEl.textContent = template.replace('{count}', String(visibleCount));
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visibleCount > 0;
+    }
+    if (updateUrl) {
+      syncUrlParams();
+    }
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.category || 'all';
+      applyFiltersAndSort(true);
+    });
+  });
+
+  searchInput?.addEventListener('input', () => {
+    searchQuery = searchInput.value;
+    applyFiltersAndSort(true);
+  });
+
+  sortSelect?.addEventListener('change', () => {
+    const val = sortSelect.value;
+    if (val === 'manual' || val === 'newest' || val === 'oldest') {
+      sortMode = val;
+      applyFiltersAndSort(true);
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    activeCategory = 'all';
+    searchQuery = '';
+    sortMode = 'manual';
+    if (searchInput) searchInput.value = '';
+    if (sortSelect) sortSelect.value = 'manual';
+    applyFiltersAndSort(true);
+  });
+
+  readUrlParams();
+  applyFiltersAndSort(false);
+</script>
