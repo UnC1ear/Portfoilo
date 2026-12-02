@@ -1,0 +1,57 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { siteConfig } from '@/config/site';
+import heroImage from '@/assets/hero.jpg';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata | string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  image = heroImage,
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${siteConfig.title}` : siteConfig.title;
+const siteOrigin = Astro.site ?? new URL(siteConfig.url);
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+
+let ogImageUrl: string;
+if (typeof image === 'string') {
+  ogImageUrl = new URL(image, siteOrigin).toString();
+} else {
+  const optimized = await getImage({
+    src: image,
+    width: Math.min(image.width, 1200),
+    format: 'webp',
+    quality: 82,
+  });
+  ogImageUrl = new URL(optimized.src, siteOrigin).toString();
+}
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<meta property="og:site_name" content={siteConfig.title} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:locale" content={siteConfig.locale === 'zh-CN' ? 'zh_CN' : 'en_US'} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />

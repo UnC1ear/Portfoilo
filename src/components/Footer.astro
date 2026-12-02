@@ -1,0 +1,31 @@
+---
+import { siteConfig } from '@/config/site';
+---
+
+<footer class="mt-auto border-t border-border bg-bg-elevated/70">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-text-muted sm:flex-row sm:px-8">
+    <p>{siteConfig.footer.copyright}</p>
+
+    {
+      siteConfig.socials.length > 0 && (
+        <ul class="flex flex-wrap items-center gap-5">
+          {siteConfig.socials.map((item) => {
+            const isExternal = /^https?:\/\//i.test(item.url);
+            return (
+              <li>
+                <a
+                  href={item.url}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  class="transition-colors hover:text-text"
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
+  </div>
+</footer>

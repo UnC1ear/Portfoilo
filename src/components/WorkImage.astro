@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { isLocalImage, type WorkImageSource } from '@/lib/image';
+
+interface Props {
+  src: WorkImageSource;
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+
+const {
+  src,
+  alt,
+  widths = [640, 1024, 1440],
+  sizes = '(max-width: 768px) 100vw, 50vw',
+  class: className = '',
+  loading = 'lazy',
+  fetchpriority = 'auto',
+} = Astro.props;
+---
+
+{
+  isLocalImage(src) ? (
+    <Image
+      src={src}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      format="webp"
+      quality={82}
+      loading={loading}
+      decoding="async"
+      fetchpriority={fetchpriority}
+      class={className}
+    />
+  ) : (
+    <img
+      src={src}
+      alt={alt}
+      loading={loading}
+      decoding="async"
+      fetchpriority={fetchpriority}
+      class={className}
+    />
+  )
+}

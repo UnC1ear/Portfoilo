@@ -1,0 +1,45 @@
+---
+import WorkImage from './WorkImage.astro';
+import { getCategoryLabel, type WorkEntry } from '@/lib/works';
+import { withBase } from '@/lib/url';
+
+interface Props {
+  work: WorkEntry;
+  showSummary?: boolean;
+}
+
+const { work, showSummary = false } = Astro.props;
+const categoryLabel = getCategoryLabel(work.data.category);
+const href = withBase(`/works/${work.id}`);
+---
+
+<a
+  href={href}
+  class="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-bg-elevated transition-all duration-300 hover:-translate-y-1 hover:border-text/25 hover:shadow-lg"
+>
+  <div class="relative aspect-video w-full overflow-hidden bg-text/5">
+    <WorkImage
+      src={work.data.cover}
+      alt={work.data.title}
+      widths={[480, 768, 1024]}
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+    />
+  </div>
+
+  <div class="flex flex-1 flex-col gap-1.5 p-4 text-center">
+    <span class="text-xs font-medium tracking-widest text-text-muted uppercase">
+      {categoryLabel}
+    </span>
+    <h3 class="font-serif text-lg font-semibold text-text transition-colors group-hover:text-accent">
+      {work.data.title}
+    </h3>
+    {
+      showSummary && work.data.summary && (
+        <p class="mt-1 line-clamp-2 text-sm text-text-muted">
+          {work.data.summary}
+        </p>
+      )
+    }
+  </div>
+</a>
