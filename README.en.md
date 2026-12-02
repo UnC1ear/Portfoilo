@@ -83,6 +83,59 @@ src/content/works/
 > [!NOTE]
 > The bundled sample images (`src/assets/hero.jpg` and sample work renders) are AI-generated demo assets included to showcase the layout, image optimization pipeline, and lightbox. Replace them freely with your own works.
 
+### Sample Work Template
+
+After removing the example directories under `src/content/works/`, create `src/content/works/my-work/index.md`:
+
+```markdown
+---
+title: Work Title
+summary: One-line description
+category: architecture
+tags:
+  - Tag One
+  - Tag Two
+date: 2026-10-01
+featured: true
+order: 1
+cover: ./cover.jpg
+gallery:
+  - ./detail-1.jpg
+  - ./detail-2.jpg
+credits:
+  Modeling: Your Name
+  Render: Blender Cycles
+links:
+  - label: Full Resolution
+    url: https://example.com
+draft: false
+---
+
+Write your detailed work notes here using standard Markdown.
+```
+
+## Customization Guide
+
+### 1. Replace Visual Assets (Hero / Logo / Favicon)
+
+- **Hero Banner**: Replace [`src/assets/hero.jpg`](src/assets/hero.jpg) directly (keep it under `src/assets/` so Astro generates optimized WebP/AVIF assets; if you change the file extension, update `import heroImage` in `src/pages/index.astro` and `src/components/Seo.astro`).
+- **Navbar Logo & Favicon**: Replace [`public/logo.svg`](public/logo.svg) and [`public/favicon.svg`](public/favicon.svg).
+
+### 2. Customize Theme Colors & Typography
+
+- **Accent Color & Default Mode**: Update `defaultTheme` (`'light' | 'dark' | 'system'`) and `accentColor` in [`src/config/site.ts`](src/config/site.ts).
+- **Surface Palette & Fonts**: Edit [`src/styles/global.css`](src/styles/global.css):
+  - `:root` and `[data-theme="dark"]` define background (`--bg`, `--bg-elevated`), text (`--text`, `--text-muted`), and border (`--border`) tokens for light and dark modes.
+  - `--font-serif` and `--font-sans` inside `@theme` control heading and body font stacks.
+
+### 3. Edit UI Copy or Add a Language
+
+- Built-in UI strings live in [`src/i18n/zh-CN.ts`](src/i18n/zh-CN.ts) and [`src/i18n/en.ts`](src/i18n/en.ts) and can be edited directly.
+- To add another language, duplicate one dictionary file, register it in [`src/i18n/index.ts`](src/i18n/index.ts), and set `locale` in `src/config/site.ts`.
+
+> [!TIP]
+> Run `npm run check` after editing config or adding works to catch invalid category IDs, missing images, or frontmatter schema errors early.
+
 ## Deployment
 
 ### GitHub Pages (Built-in Workflow)
