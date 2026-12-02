@@ -83,6 +83,59 @@ src/content/works/
 > [!NOTE]
 > 仓库内自带的示例图片（`src/assets/hero.jpg` 及示例作品图片）为 AI 生成的演示素材，主要用于开箱展示布局、构建期图片优化与灯箱交互，你可以直接删除并替换为自己的真实作品图片。
 
+### 作品模板示例
+
+删除 `src/content/works/` 下的示例目录后，可新建 `src/content/works/my-work/index.md`：
+
+```markdown
+---
+title: 作品标题
+summary: 一句话简介
+category: architecture
+tags:
+  - 标签一
+  - 标签二
+date: 2026-10-01
+featured: true
+order: 1
+cover: ./cover.jpg
+gallery:
+  - ./detail-1.jpg
+  - ./detail-2.jpg
+credits:
+  建模: 你的名字
+  渲染: Blender Cycles
+links:
+  - label: 原图查看
+    url: https://example.com
+draft: false
+---
+
+这里撰写作品的详细图文介绍，支持标准 Markdown 语法。
+```
+
+## 自定义指南
+
+### 1. 替换视觉资产（Hero / Logo / Favicon）
+
+- **Hero 首屏背景图**：直接替换 [`src/assets/hero.jpg`](src/assets/hero.jpg)（保留在 `src/assets/` 下才能触发构建期 WebP/AVIF 优化；如更换文件扩展名，请同步更新 `src/pages/index.astro` 与 `src/components/Seo.astro` 中的 `import heroImage` 路径）。
+- **导航 Logo 与网站图标**：直接替换 [`public/logo.svg`](public/logo.svg) 与 [`public/favicon.svg`](public/favicon.svg)。
+
+### 2. 自定义主题配色与字体
+
+- **强调色与默认主题**：在 [`src/config/site.ts`](src/config/site.ts) 中修改 `defaultTheme`（`'light' | 'dark' | 'system'`）与 `accentColor`。
+- **明暗背景与字体**：编辑 [`src/styles/global.css`](src/styles/global.css)：
+  - `:root` 与 `[data-theme="dark"]` 分别控制浅色/暗黑模式下的背景色（`--bg`、`--bg-elevated`）、文字色（`--text`、`--text-muted`）与边框色（`--border`）。
+  - `@theme` 中的 `--font-serif` 与 `--font-sans` 控制标题衬线体与正文字体。
+
+### 3. 修改界面文案或扩展语言
+
+- 所有界面固定文案集中在 [`src/i18n/zh-CN.ts`](src/i18n/zh-CN.ts) 与 [`src/i18n/en.ts`](src/i18n/en.ts)，可直接修改任意提示语。
+- 如需新增语言，复制一份语言文件并在 [`src/i18n/index.ts`](src/i18n/index.ts) 注册，随后在 `src/config/site.ts` 切换 `locale`。
+
+> [!TIP]
+> 每次修改配置或新增作品后，建议运行 `npm run check` 验证分类 ID、图片路径与 Frontmatter 格式是否正确。
+
 ## 部署
 
 ### GitHub Pages（内置自动部署）
