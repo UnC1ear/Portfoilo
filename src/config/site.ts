@@ -24,10 +24,17 @@ export interface SiteConfig {
   locale: Locale;
   /** 默认明暗主题：'light' | 'dark' | 'system' */
   defaultTheme: DefaultTheme;
-  /** 主题强调色（十六进制颜色值，用于高亮按钮、标签与焦点指示） */
+  /** 主题强调色（十六进制颜色值，用于浅色模式高亮按钮、标签与焦点指示） */
   accentColor: string;
+  /** 暗黑模式下的主题强调色（可选；未设置时自动基于 accentColor 提亮混色） */
+  accentColorDark?: string;
   /** 作者 / 工作室署名 */
   author: string;
+  /** 首页相关配置 */
+  home: {
+    /** 首页「精选作品」最多展示的作品数量 */
+    featuredLimit: number;
+  };
   /** 首页顶部 Hero 区域配置 */
   hero: {
     /** 主标题 */
@@ -73,7 +80,12 @@ export const siteConfig: SiteConfig = {
   locale: 'zh-CN',
   defaultTheme: 'system',
   accentColor: '#b45309',
+  accentColorDark: '#f59e0b',
   author: 'Studio Example',
+
+  home: {
+    featuredLimit: 6,
+  },
 
   hero: {
     title: '光影之间，构筑空间诗意',

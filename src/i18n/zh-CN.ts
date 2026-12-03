@@ -46,6 +46,7 @@ export const zhCN = {
     openLightboxHint: '点击任意图片进入全屏灯箱浏览',
     prevWork: '上一件作品',
     nextWork: '下一件作品',
+    paginationLabel: '作品翻页导航',
     imageAltSuffix: '第 {index} 张展示图',
   },
   lightbox: {

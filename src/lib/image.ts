@@ -1,5 +1,8 @@
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
+import defaultHeroImage from '@/assets/hero.jpg';
+
+export { defaultHeroImage };
 
 export type WorkImageSource = ImageMetadata | string;
 
@@ -34,11 +37,9 @@ export function getWorkGalleryImages(
 /**
  * 为灯箱生成优化后的大图 URL（本地图片转码为宽 1600px 的 WebP，远程 URL 原样返回）。
  */
-export async function resolveLightboxImage(
-  src: WorkImageSource,
-): Promise<{ src: string; width?: number; height?: number }> {
+export async function resolveLightboxImageSrc(src: WorkImageSource): Promise<string> {
   if (!isLocalImage(src)) {
-    return { src };
+    return src;
   }
 
   const targetWidth = Math.min(src.width, 1600);
@@ -49,13 +50,5 @@ export async function resolveLightboxImage(
     quality: 85,
   });
 
-  return {
-    src: optimized.src,
-    width: optimized.attributes.width
-      ? Number(optimized.attributes.width)
-      : undefined,
-    height: optimized.attributes.height
-      ? Number(optimized.attributes.height)
-      : undefined,
-  };
+  return optimized.src;
 }

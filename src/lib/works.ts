@@ -1,30 +1,21 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { siteConfig, type CategoryConfig } from '@/config/site';
+import { compareWorkMeta, type WorkSortMode } from './work-sort';
 
 export type WorkEntry = CollectionEntry<'works'>;
-export type WorkSortMode = 'manual' | 'newest' | 'oldest';
+export type { WorkSortMode };
 
 export function sortWorks(
   works: readonly WorkEntry[],
   mode: WorkSortMode = 'manual',
 ): WorkEntry[] {
-  const list = [...works];
-  if (mode === 'newest') {
-    return list.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-  }
-  if (mode === 'oldest') {
-    return list.sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
-  }
-  return list.sort((a, b) => {
-    if (a.data.order !== b.data.order) {
-      return a.data.order - b.data.order;
-    }
-    const dateDiff = b.data.date.getTime() - a.data.date.getTime();
-    if (dateDiff !== 0) {
-      return dateDiff;
-    }
-    return a.id.localeCompare(b.id);
-  });
+  return [...works].sort((a, b) =>
+    compareWorkMeta(
+      { order: a.data.order, dateMs: a.data.date.getTime(), id: a.id },
+      { order: b.data.order, dateMs: b.data.date.getTime(), id: b.id },
+      mode,
+    ),
+  );
 }
 
 export async function getPublishedWorks(
