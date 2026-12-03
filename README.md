@@ -45,7 +45,9 @@ npm run preview
 | `locale` | 界面语言，可选 `'zh-CN'` 或 `'en'` |
 | `defaultTheme` | 默认主题，可选 `'light'`、`'dark'` 或 `'system'` |
 | `accentColor` | 主题强调色（十六进制色值，如 `'#b45309'`） |
-| `author` | 作者或工作室署名 |
+| `accentColorDark` | 暗黑模式强调色（可选；未设置时自动基于 `accentColor` 提亮混色） |
+| `author` | 作者或工作室署名（输出至 `<meta name="author">`） |
+| `home.featuredLimit` | 首页「精选作品」最多展示的数量（默认 `6`） |
 | `hero` | 首页全屏 Hero 的标题、副标题、按钮文案/跳转路径与图片 alt |
 | `categories` | 作品分类数组 `{ id, label }[]`，其顺序决定作品页筛选按钮的显示顺序 |
 | `about` | 首页「关于」引导语与 `/about` 页面正文、信息清单 |

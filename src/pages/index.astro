@@ -2,22 +2,24 @@
 import { Picture } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import WorkCard from '@/components/WorkCard.astro';
+import ArrowRightIcon from '@/components/ArrowRightIcon.astro';
 import { siteConfig } from '@/config/site';
 import { t } from '@/i18n';
+import { defaultHeroImage } from '@/lib/image';
 import { withBase } from '@/lib/url';
 import { getPublishedWorks } from '@/lib/works';
-import heroImage from '@/assets/hero.jpg';
 
 const allWorks = await getPublishedWorks('manual');
 const featuredWorks = allWorks.filter((w) => w.data.featured);
-const displayWorks = (featuredWorks.length > 0 ? featuredWorks : allWorks).slice(0, 6);
+const limit = Math.max(1, siteConfig.home.featuredLimit);
+const displayWorks = (featuredWorks.length > 0 ? featuredWorks : allWorks).slice(0, limit);
 ---
 
 <BaseLayout overlayHeader={true}>
   <!-- Hero -->
   <section class="relative flex min-h-dvh w-full items-center justify-center overflow-hidden">
     <Picture
-      src={heroImage}
+      src={defaultHeroImage}
       alt={siteConfig.hero.imageAlt}
       widths={[640, 1024, 1376]}
       sizes="100vw"
@@ -49,59 +51,39 @@ const displayWorks = (featuredWorks.length > 0 ? featuredWorks : allWorks).slice
           class="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-7 py-3 text-base font-medium text-white backdrop-blur-md transition-all hover:border-white/70 hover:bg-white/25"
         >
           <span>{siteConfig.hero.ctaLabel}</span>
-          <svg
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
+          <ArrowRightIcon />
         </a>
       </div>
     </div>
   </section>
 
   <!-- Selected Works -->
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20">
-    <div class="mb-10 flex flex-col items-center justify-between gap-4 sm:flex-row">
-      <h2 class="font-serif text-2xl font-semibold tracking-wide text-text sm:text-3xl">
-        {t('home.featuredTitle')}
-      </h2>
-      <a
-        href={withBase('/works')}
-        class="inline-flex items-center gap-1.5 text-sm font-medium text-text-muted transition-colors hover:text-accent"
-      >
-        <span>{t('home.viewAll')}</span>
-        <svg
-          class="h-4 w-4"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </a>
-    </div>
+  {
+    displayWorks.length > 0 && (
+      <section class="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20">
+        <div class="mb-10 flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <h2 class="font-serif text-2xl font-semibold tracking-wide text-text sm:text-3xl">
+            {t('home.featuredTitle')}
+          </h2>
+          <a
+            href={withBase('/works')}
+            class="inline-flex items-center gap-1.5 text-sm font-medium text-text-muted transition-colors hover:text-accent"
+          >
+            <span>{t('home.viewAll')}</span>
+            <ArrowRightIcon />
+          </a>
+        </div>
 
-    <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        displayWorks.map((work) => (
-          <li>
-            <WorkCard work={work} showSummary={true} />
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+        <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {displayWorks.map((work) => (
+            <li>
+              <WorkCard work={work} showSummary={true} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 
   <!-- About Intro -->
   <section class="border-t border-border bg-bg-elevated/50">

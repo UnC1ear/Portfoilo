@@ -6,7 +6,7 @@ import Lightbox from '@/components/Lightbox.astro';
 import { formatDate, t } from '@/i18n';
 import {
   getWorkGalleryImages,
-  resolveLightboxImage,
+  resolveLightboxImageSrc,
 } from '@/lib/image';
 import { withBase } from '@/lib/url';
 import {
@@ -40,13 +40,10 @@ const categoryLabel = getCategoryLabel(work.data.category);
 const galleryImages = getWorkGalleryImages(work.data.cover, work.data.gallery);
 
 const lightboxItems = await Promise.all(
-  galleryImages.map(async (img, index) => {
-    const resolved = await resolveLightboxImage(img);
-    return {
-      src: resolved.src,
-      alt: `${work.data.title} · ${t('workDetail.imageAltSuffix', { index: index + 1 })}`,
-    };
-  }),
+  galleryImages.map(async (img, index) => ({
+    src: await resolveLightboxImageSrc(img),
+    alt: `${work.data.title} · ${t('workDetail.imageAltSuffix', { index: index + 1 })}`,
+  })),
 );
 
 const creditEntries = work.data.credits
@@ -225,7 +222,7 @@ const linkEntries = work.data.links ?? [];
     {
       (prevWork || nextWork) && (
         <nav
-          aria-label="Work pagination"
+          aria-label={t('workDetail.paginationLabel')}
           class="mt-14 grid grid-cols-1 gap-4 border-t border-border pt-8 sm:grid-cols-2"
         >
           <div>

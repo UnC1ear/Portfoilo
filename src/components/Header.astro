@@ -161,14 +161,14 @@ const navItems = [
   const closeBtn = document.getElementById('mobile-menu-close');
   const drawer = document.getElementById('mobile-nav-drawer');
 
-  function setDrawerOpen(open: boolean) {
+  function setDrawerOpen(open: boolean, restoreFocus = true) {
     if (!drawer || !openBtn) return;
     drawer.hidden = !open;
     openBtn.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
     if (open) {
       closeBtn?.focus();
-    } else {
+    } else if (restoreFocus) {
       openBtn.focus();
     }
   }
@@ -183,6 +183,13 @@ const navItems = [
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && drawer && !drawer.hidden) {
       setDrawerOpen(false);
+    }
+  });
+
+  const desktopQuery = window.matchMedia('(min-width: 640px)');
+  desktopQuery.addEventListener('change', (e) => {
+    if (e.matches && drawer && !drawer.hidden) {
+      setDrawerOpen(false, false);
     }
   });
 </script>

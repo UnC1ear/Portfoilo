@@ -115,8 +115,6 @@ const countTemplate = t('works.resultCount');
             <li
               data-work-item
               data-category={work.data.category}
-              data-tags={work.data.tags.join(',')}
-              data-title={work.data.title}
               data-date={work.data.date.getTime()}
               data-order={work.data.order}
               data-search={searchHaystack}
@@ -152,135 +150,7 @@ const countTemplate = t('works.resultCount');
 </BaseLayout>
 
 <script>
-  const grid = document.getElementById('works-grid');
-  const searchInput = document.getElementById('works-search') as HTMLInputElement | null;
-  const sortSelect = document.getElementById('works-sort') as HTMLSelectElement | null;
-  const countEl = document.getElementById('works-count');
-  const emptyEl = document.getElementById('works-empty');
-  const resetBtn = document.getElementById('works-reset');
-  const filterBtns = Array.from(
-    document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]'),
-  );
-  const items = Array.from(
-    document.querySelectorAll<HTMLLIElement>('[data-work-item]'),
-  );
+  import { initWorksFilter } from '@/scripts/works-filter';
 
-  const validCategories = new Set(
-    filterBtns.map((btn) => btn.dataset.category || 'all'),
-  );
-
-  let activeCategory = 'all';
-  let searchQuery = '';
-  let sortMode: 'manual' | 'newest' | 'oldest' = 'manual';
-
-  function readUrlParams() {
-    const params = new URLSearchParams(window.location.search);
-    const cat = params.get('category');
-    const q = params.get('q');
-    const sort = params.get('sort');
-
-    if (cat && validCategories.has(cat)) {
-      activeCategory = cat;
-    }
-    if (q) {
-      searchQuery = q;
-      if (searchInput) searchInput.value = q;
-    }
-    if (sort === 'manual' || sort === 'newest' || sort === 'oldest') {
-      sortMode = sort;
-      if (sortSelect) sortSelect.value = sort;
-    }
-  }
-
-  function syncUrlParams() {
-    const params = new URLSearchParams();
-    if (activeCategory !== 'all') params.set('category', activeCategory);
-    if (searchQuery.trim()) params.set('q', searchQuery.trim());
-    if (sortMode !== 'manual') params.set('sort', sortMode);
-
-    const qs = params.toString();
-    const nextUrl = qs
-      ? `${window.location.pathname}?${qs}`
-      : window.location.pathname;
-    window.history.replaceState(null, '', nextUrl);
-  }
-
-  function applyFiltersAndSort(updateUrl = true) {
-    // Update filter button pressed states
-    filterBtns.forEach((btn) => {
-      const cat = btn.dataset.category || 'all';
-      btn.setAttribute('aria-pressed', String(cat === activeCategory));
-    });
-
-    // Sort items
-    const sorted = [...items].sort((a, b) => {
-      const dateA = Number(a.dataset.date || '0');
-      const dateB = Number(b.dataset.date || '0');
-      const orderA = Number(a.dataset.order || '0');
-      const orderB = Number(b.dataset.order || '0');
-
-      if (sortMode === 'newest') return dateB - dateA;
-      if (sortMode === 'oldest') return dateA - dateB;
-      if (orderA !== orderB) return orderA - orderB;
-      return dateB - dateA;
-    });
-
-    const query = searchQuery.trim().toLowerCase();
-    let visibleCount = 0;
-
-    sorted.forEach((item) => {
-      const cat = item.dataset.category || '';
-      const haystack = item.dataset.search || '';
-      const matchesCat = activeCategory === 'all' || cat === activeCategory;
-      const matchesSearch = !query || haystack.includes(query);
-      const visible = matchesCat && matchesSearch;
-
-      item.hidden = !visible;
-      if (visible) visibleCount += 1;
-      grid?.appendChild(item);
-    });
-
-    if (countEl) {
-      const template = countEl.dataset.template || '{count}';
-      countEl.textContent = template.replace('{count}', String(visibleCount));
-    }
-    if (emptyEl) {
-      emptyEl.hidden = visibleCount > 0;
-    }
-    if (updateUrl) {
-      syncUrlParams();
-    }
-  }
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeCategory = btn.dataset.category || 'all';
-      applyFiltersAndSort(true);
-    });
-  });
-
-  searchInput?.addEventListener('input', () => {
-    searchQuery = searchInput.value;
-    applyFiltersAndSort(true);
-  });
-
-  sortSelect?.addEventListener('change', () => {
-    const val = sortSelect.value;
-    if (val === 'manual' || val === 'newest' || val === 'oldest') {
-      sortMode = val;
-      applyFiltersAndSort(true);
-    }
-  });
-
-  resetBtn?.addEventListener('click', () => {
-    activeCategory = 'all';
-    searchQuery = '';
-    sortMode = 'manual';
-    if (searchInput) searchInput.value = '';
-    if (sortSelect) sortSelect.value = 'manual';
-    applyFiltersAndSort(true);
-  });
-
-  readUrlParams();
-  applyFiltersAndSort(false);
+  initWorksFilter();
 </script>

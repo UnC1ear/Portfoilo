@@ -45,7 +45,9 @@ Edit [`src/config/site.ts`](src/config/site.ts) to customize your site:
 | `locale` | UI language pack: `'zh-CN'` or `'en'` |
 | `defaultTheme` | Default color mode: `'light'`, `'dark'`, or `'system'` |
 | `accentColor` | Primary hex accent color (e.g. `'#b45309'`) |
-| `author` | Author or studio credit |
+| `accentColorDark` | Optional dark-mode accent color (auto-lightened from `accentColor` when omitted) |
+| `author` | Author or studio credit (rendered in `<meta name="author">`) |
+| `home.featuredLimit` | Maximum number of Selected Works shown on the home page (default `6`) |
 | `hero` | Home hero title, subtitle, CTA label/target, and image alt text |
 | `categories` | Ordered `{ id, label }[]` list defining filter buttons and valid work categories |
 | `about` | Home intro paragraph plus `/about` headline, paragraphs, and detail list |

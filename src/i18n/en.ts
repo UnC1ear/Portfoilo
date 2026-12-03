@@ -52,6 +52,7 @@ export const en: DeepStringRecord<typeof zhCN> = {
     openLightboxHint: 'Click any image to open fullscreen lightbox',
     prevWork: 'Previous Work',
     nextWork: 'Next Work',
+    paginationLabel: 'Work pagination',
     imageAltSuffix: 'Image {index}',
   },
   lightbox: {

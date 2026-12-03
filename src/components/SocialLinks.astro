@@ -1,0 +1,41 @@
+---
+import type { SocialLink } from '@/config/site';
+import { isExternalUrl } from '@/lib/url';
+
+interface Props {
+  links: readonly SocialLink[];
+  listClass?: string;
+  linkClass?: string;
+  showExternalIndicator?: boolean;
+}
+
+const {
+  links,
+  listClass = 'flex flex-wrap items-center gap-5',
+  linkClass = 'transition-colors hover:text-text',
+  showExternalIndicator = false,
+} = Astro.props;
+---
+
+{
+  links.length > 0 && (
+    <ul class={listClass}>
+      {links.map((item) => {
+        const isExternal = isExternalUrl(item.url);
+        return (
+          <li>
+            <a
+              href={item.url}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
+              class={linkClass}
+            >
+              <span>{item.label}</span>
+              {showExternalIndicator && isExternal && <span aria-hidden="true">↗</span>}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  )
+}

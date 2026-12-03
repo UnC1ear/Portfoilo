@@ -28,6 +28,7 @@ const {
 
 const defaultTheme = siteConfig.defaultTheme;
 const accentColor = siteConfig.accentColor;
+const accentColorDark = siteConfig.accentColorDark ?? '';
 ---
 
 <!doctype html>
@@ -69,13 +70,22 @@ const accentColor = siteConfig.accentColor;
       })();
     </script>
     {
-      accentColor && accentColor.toLowerCase() !== '#b45309' && (
+      accentColor && (
         <style is:inline define:vars={{ accentColor }}>
           :root {
             --accent: var(--accentColor);
           }
           [data-theme='dark'] {
             --accent: color-mix(in srgb, var(--accentColor) 78%, white);
+          }
+        </style>
+      )
+    }
+    {
+      accentColorDark && (
+        <style is:inline define:vars={{ accentColorDark }}>
+          [data-theme='dark'] {
+            --accent: var(--accentColorDark);
           }
         </style>
       )
