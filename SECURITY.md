@@ -29,7 +29,7 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 如发现潜在安全漏洞，请**不要**直接在公开 Issue 中披露利用细节，建议通过以下方式私密反馈：
 
-1. 在 GitHub 仓库 [`UnC1ear/Portfoilo`](https://github.com/UnC1ear/Portfoilo/security/advisories) 使用 **Report a vulnerability**（Private Vulnerability Reporting）提交报告。
+1. 在 GitHub 仓库 [`UnC1ear/Portfolio`](https://github.com/UnC1ear/Portfolio/security/advisories) 使用 **Report a vulnerability**（Private Vulnerability Reporting）提交报告。
 2. 如该功能尚未启用，可通过仓库主页公开联系方式或向维护者发送私密邮件说明复现路径与影响范围。
 
-Please **do not** disclose security vulnerabilities in public GitHub issues. Report them privately via [GitHub Security Advisories](https://github.com/UnC1ear/Portfoilo/security/advisories) or by contacting the maintainer directly with reproduction details.
+Please **do not** disclose security vulnerabilities in public GitHub issues. Report them privately via [GitHub Security Advisories](https://github.com/UnC1ear/Portfolio/security/advisories) or by contacting the maintainer directly with reproduction details.

@@ -162,7 +162,7 @@ Write your detailed work notes here using standard Markdown.
 | Variable | Default | Description |
 | --- | --- | --- |
 | `SITE_URL` | `siteConfig.url` | Production origin for `canonical`, OpenGraph image URLs, and `sitemap-index.xml` |
-| `BASE_PATH` | `'/'` | Sub-path prefix for deployments such as GitHub Project Pages (`/Portfoilo`) |
+| `BASE_PATH` | `'/'` | Sub-path prefix for deployments such as GitHub Project Pages (`/Portfolio`) |
 | `ASTRO_TELEMETRY_DISABLED` | unset | Set to `1` to disable Astro CLI telemetry (recommended in CI and restricted environments) |
 
 ## Deployment

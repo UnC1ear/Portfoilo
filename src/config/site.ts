@@ -119,7 +119,7 @@ export const siteConfig: SiteConfig = {
   },
 
   socials: [
-    { label: 'GitHub', url: 'https://github.com/UnC1ear/Portfoilo' },
+    { label: 'GitHub', url: 'https://github.com/UnC1ear/Portfolio' },
     { label: 'Email', url: 'mailto:hello@example.com' },
   ],
 

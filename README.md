@@ -167,7 +167,7 @@ draft: false
 | 变量名 | 默认值 | 说明 |
 | --- | --- | --- |
 | `SITE_URL` | `siteConfig.url` | 站点完整部署域名（用于生成 `canonical`、OpenGraph 图片地址与 `sitemap-index.xml`） |
-| `BASE_PATH` | `'/'` | 部署子路径前缀（如 GitHub Project Pages 的 `/Portfoilo`） |
+| `BASE_PATH` | `'/'` | 部署子路径前缀（如 GitHub Project Pages 的 `/Portfolio`） |
 | `ASTRO_TELEMETRY_DISABLED` | 未设置 | 设为 `1` 可禁用 Astro CLI 遥测（CI 与受限沙箱环境推荐开启） |
 
 ## 部署

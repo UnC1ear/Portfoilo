@@ -19,7 +19,7 @@ credits:
   软件: Blender / Cycles
 links:
   - label: 项目仓库
-    url: https://github.com/UnC1ear/Portfoilo
+    url: https://github.com/UnC1ear/Portfolio
 ---
 
 本组示例作品围绕传统重檐歇山亭与庭院空间的晨昏光影展开对比研究。
