@@ -31,7 +31,11 @@ const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 let ogImageUrl: string;
 if (typeof image === 'string') {
   try {
-    ogImageUrl = new URL(image, siteOrigin).toString();
+    const parsed = new URL(image, siteOrigin);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      throw new Error('Unsupported protocol');
+    }
+    ogImageUrl = parsed.toString();
   } catch {
     throw new Error(`Invalid OG image URL: "${image}".`);
   }
@@ -49,7 +53,7 @@ if (typeof image === 'string') {
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 {siteConfig.author && <meta name="author" content={siteConfig.author} />}
-<link rel="canonical" href={canonicalUrl} />
+{!noindex && <link rel="canonical" href={canonicalUrl} />}
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
 <meta property="og:site_name" content={siteConfig.title} />

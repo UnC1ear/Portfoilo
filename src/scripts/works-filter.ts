@@ -62,15 +62,22 @@ export function initWorksFilter(): void {
       btn.setAttribute('aria-pressed', String(cat === activeCategory));
     });
 
+    const toSafeNumber = (raw: string | undefined): number => {
+      const n = Number(raw || '0');
+      return Number.isFinite(n) ? n : 0;
+    };
+
     const sorted = [...items].sort((a, b) =>
       compareWorkMeta(
         {
-          order: Number(a.dataset.order || '0'),
-          dateMs: Number(a.dataset.date || '0'),
+          order: toSafeNumber(a.dataset.order),
+          dateMs: toSafeNumber(a.dataset.date),
+          id: a.dataset.id,
         },
         {
-          order: Number(b.dataset.order || '0'),
-          dateMs: Number(b.dataset.date || '0'),
+          order: toSafeNumber(b.dataset.order),
+          dateMs: toSafeNumber(b.dataset.date),
+          id: b.dataset.id,
         },
         sortMode,
       ),
@@ -93,7 +100,7 @@ export function initWorksFilter(): void {
 
     if (countEl) {
       const template = countEl.dataset.template || '{count}';
-      countEl.textContent = template.replace('{count}', String(visibleCount));
+      countEl.textContent = template.replaceAll('{count}', String(visibleCount));
     }
     if (emptyEl) {
       emptyEl.hidden = visibleCount > 0;

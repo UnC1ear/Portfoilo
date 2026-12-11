@@ -9,7 +9,8 @@ export const collections = {
   works: defineCollection({
     loader: glob({ pattern: '**/index.md', base: './src/content/works' }),
     schema: ({ image }) => {
-      const imageOrUrl = z.union([image(), z.url()]);
+      const httpUrl = z.url({ protocol: /^https?$/ });
+      const imageOrUrl = z.union([image(), httpUrl]);
       return z.object({
         title: z.string().min(1),
         summary: z.string().default(''),
@@ -27,7 +28,7 @@ export const collections = {
           .array(
             z.object({
               label: z.string().min(1),
-              url: z.url(),
+              url: httpUrl,
             }),
           )
           .optional(),

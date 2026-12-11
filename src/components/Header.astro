@@ -17,9 +17,11 @@ const aboutHref = withBase('/about');
 
 const normalizedPath = pathname.replace(/\/+$/, '') || '/';
 const normalizedHome = homeHref.replace(/\/+$/, '') || '/';
+const normalizedWorks = worksHref.replace(/\/+$/, '') || '/';
+const normalizedAbout = aboutHref.replace(/\/+$/, '') || '/';
 const isHome = normalizedPath === normalizedHome;
-const isWorks = normalizedPath === worksHref || normalizedPath.startsWith(`${worksHref}/`);
-const isAbout = normalizedPath === aboutHref || normalizedPath.startsWith(`${aboutHref}/`);
+const isWorks = normalizedPath === normalizedWorks || normalizedPath.startsWith(`${normalizedWorks}/`);
+const isAbout = normalizedPath === normalizedAbout || normalizedPath.startsWith(`${normalizedAbout}/`);
 
 const navItems = [
   { href: homeHref, label: t('nav.home'), active: isHome },
@@ -178,11 +180,32 @@ const navItems = [
   drawer?.addEventListener('click', (e) => {
     if (e.target === drawer) {
       setDrawerOpen(false);
+    } else if (e.target instanceof Element && e.target.closest('a[href]')) {
+      setDrawerOpen(false, false);
     }
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer && !drawer.hidden) {
+    if (!drawer || drawer.hidden) return;
+    if (e.key === 'Escape') {
       setDrawerOpen(false);
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusables = Array.from(
+        drawer.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 

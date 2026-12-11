@@ -11,7 +11,9 @@ import { getPublishedWorks } from '@/lib/works';
 
 const allWorks = await getPublishedWorks('manual');
 const featuredWorks = allWorks.filter((w) => w.data.featured);
-const limit = Math.max(1, siteConfig.home.featuredLimit);
+const limit = Number.isFinite(siteConfig.home.featuredLimit)
+  ? Math.max(1, Math.floor(siteConfig.home.featuredLimit))
+  : 6;
 const displayWorks = (featuredWorks.length > 0 ? featuredWorks : allWorks).slice(0, limit);
 ---
 

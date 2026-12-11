@@ -5,8 +5,11 @@ import { t } from '@/i18n';
 <button
   type="button"
   data-theme-toggle
+  data-label-to-dark={t('theme.toDark')}
+  data-label-to-light={t('theme.toLight')}
   aria-label={t('theme.toggleLabel')}
   title={t('theme.toggleLabel')}
+  aria-pressed="false"
   class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border bg-bg-elevated/70 text-text transition-colors hover:border-accent hover:text-accent"
 >
   <!-- Sun icon (shown in dark mode to switch to light) -->
@@ -39,9 +42,20 @@ import { t } from '@/i18n';
 </button>
 
 <script>
+  function syncButtonState(btn: HTMLButtonElement) {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const nextLabel = isDark ? btn.dataset.labelToLight : btn.dataset.labelToDark;
+    btn.setAttribute('aria-pressed', String(isDark));
+    if (nextLabel) {
+      btn.setAttribute('aria-label', nextLabel);
+      btn.setAttribute('title', nextLabel);
+    }
+  }
+
   function initThemeToggle() {
     const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
     buttons.forEach((btn) => {
+      syncButtonState(btn);
       if (btn.dataset.bound === 'true') return;
       btn.dataset.bound = 'true';
       btn.addEventListener('click', () => {
@@ -54,6 +68,7 @@ import { t } from '@/i18n';
         } catch {
           // Ignore storage access restrictions
         }
+        buttons.forEach(syncButtonState);
       });
     });
   }

@@ -1,3 +1,5 @@
+import { isSafeImageSrc } from '@/lib/url';
+
 export interface LightboxItem {
   src: string;
   alt: string;
@@ -13,7 +15,8 @@ function parseLightboxItems(raw: string | undefined): LightboxItem[] {
         Boolean(item) &&
         typeof item === 'object' &&
         typeof (item as LightboxItem).src === 'string' &&
-        typeof (item as LightboxItem).alt === 'string',
+        typeof (item as LightboxItem).alt === 'string' &&
+        isSafeImageSrc((item as LightboxItem).src),
     );
   } catch {
     return [];
@@ -59,7 +62,10 @@ export function initLightbox(): void {
   let didDrag = false;
   let startX = 0;
   let startY = 0;
+  let dragOriginX = 0;
+  let dragOriginY = 0;
   let touchStartX = 0;
+  let touchStartY = 0;
   let lastTrigger: HTMLElement | null = null;
 
   const applyTransform = (animate = true) => {
@@ -145,6 +151,8 @@ export function initLightbox(): void {
     if (scale <= 1) return;
     isDragging = true;
     didDrag = false;
+    dragOriginX = e.clientX;
+    dragOriginY = e.clientY;
     startX = e.clientX - panX;
     startY = e.clientY - panY;
     imgEl.setPointerCapture(e.pointerId);
@@ -155,7 +163,7 @@ export function initLightbox(): void {
     if (!isDragging) return;
     const nextX = e.clientX - startX;
     const nextY = e.clientY - startY;
-    if (Math.abs(nextX - panX) > 3 || Math.abs(nextY - panY) > 3) {
+    if (Math.hypot(e.clientX - dragOriginX, e.clientY - dragOriginY) > 4) {
       didDrag = true;
     }
     panX = nextX;
@@ -172,10 +180,21 @@ export function initLightbox(): void {
   imgEl.addEventListener('pointercancel', endDrag);
 
   stageEl.addEventListener(
+    'wheel',
+    (e) => {
+      if (!dialog.open || e.deltaY === 0) return;
+      e.preventDefault();
+      setZoom(scale + (e.deltaY < 0 ? 0.25 : -0.25));
+    },
+    { passive: false },
+  );
+
+  stageEl.addEventListener(
     'touchstart',
     (e) => {
       if (e.touches.length === 1) {
         touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
       }
     },
     { passive: true },
@@ -186,7 +205,8 @@ export function initLightbox(): void {
     (e) => {
       if (scale > 1 || items.length <= 1 || e.changedTouches.length !== 1) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 48) {
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
         show(dx > 0 ? currentIndex - 1 : currentIndex + 1);
       }
     },
@@ -195,11 +215,15 @@ export function initLightbox(): void {
 
   dialog.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      show(currentIndex - 1);
+      if (items.length > 1) {
+        e.preventDefault();
+        show(currentIndex - 1);
+      }
     } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      show(currentIndex + 1);
+      if (items.length > 1) {
+        e.preventDefault();
+        show(currentIndex + 1);
+      }
     } else if (e.key === '+' || e.key === '=') {
       e.preventDefault();
       setZoom(scale + 0.5);

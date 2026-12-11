@@ -9,7 +9,7 @@
   --text: #1a1a1a;
   --text-muted: #595550;
   --border: rgba(26, 26, 26, 0.1);
-  --accent: #b45309;
+  --accent: var(--accent-light, #b45309);
   color-scheme: light;
 }
 
@@ -20,7 +20,7 @@
   --text: #f2efef;
   --text-muted: #a8a29e;
   --border: rgba(255, 255, 255, 0.11);
-  --accent: #f59e0b;
+  --accent: var(--accent-dark, color-mix(in srgb, var(--accent-light, #b45309) 78%, white));
   color-scheme: dark;
 }
 
@@ -129,6 +129,34 @@ body {
   border-radius: 4px;
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
+}
+
+.prose-work pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.prose-work pre code {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.prose-work hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2em 0;
+}
+
+.prose-work img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

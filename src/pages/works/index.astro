@@ -95,7 +95,7 @@ const countTemplate = t('works.resultCount');
       data-template={countTemplate}
       class="mt-6 text-sm text-text-muted"
     >
-      {countTemplate.replace('{count}', String(works.length))}
+      {t('works.resultCount', { count: works.length })}
     </p>
 
     <!-- Works Grid -->
@@ -114,6 +114,7 @@ const countTemplate = t('works.resultCount');
           return (
             <li
               data-work-item
+              data-id={work.id}
               data-category={work.data.category}
               data-date={work.data.date.getTime()}
               data-order={work.data.order}
@@ -129,7 +130,7 @@ const countTemplate = t('works.resultCount');
     <!-- Empty State -->
     <div
       id="works-empty"
-      hidden
+      hidden={works.length > 0}
       class="mt-12 rounded-2xl border border-dashed border-border bg-bg-elevated/60 px-6 py-16 text-center"
     >
       <p class="font-serif text-xl font-semibold text-text">
