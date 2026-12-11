@@ -10,7 +10,7 @@
 
 | 作品集与筛选 | 关于页 |
 | :---: | :---: |
-| <img width="2560" height="1440" alt="Portfolio" src="https://github.com/user-attachments/assets/c543490f-77e9-4e62-beea-6da773674d32" />| <img alt="About" src="https://github.com/user-attachments/assets/55070f1b-347e-4d6e-98aa-8a986980da77" /> |
+| <img alt="Portfolio" src="https://github.com/user-attachments/assets/7fdeb2b8-ae3d-454c-84af-5fa1951b7215" /> | <img alt="About" src="https://github.com/user-attachments/assets/55070f1b-347e-4d6e-98aa-8a986980da77" /> |
 
 ## 特性
 
