@@ -120,12 +120,12 @@ draft: false
 
 ### 1. 替换视觉资产（Hero / Logo / Favicon）
 
-- **Hero 首屏背景图**：直接替换 [`src/assets/hero.jpg`](src/assets/hero.jpg)（保留在 `src/assets/` 下才能触发构建期 WebP/AVIF 优化；如更换文件扩展名，请同步更新 `src/pages/index.astro` 与 `src/components/Seo.astro` 中的 `import heroImage` 路径）。
+- **Hero 首屏背景图**：直接替换 [`src/assets/hero.jpg`](src/assets/hero.jpg)（保留在 `src/assets/` 下才能触发构建期 WebP/AVIF 优化；如更换文件扩展名，请同步更新 [`src/lib/image.ts`](src/lib/image.ts) 中的 `import defaultHeroImage` 路径）。
 - **导航 Logo 与网站图标**：直接替换 [`public/logo.svg`](public/logo.svg) 与 [`public/favicon.svg`](public/favicon.svg)。
 
 ### 2. 自定义主题配色与字体
 
-- **强调色与默认主题**：在 [`src/config/site.ts`](src/config/site.ts) 中修改 `defaultTheme`（`'light' | 'dark' | 'system'`）与 `accentColor`。
+- **强调色与默认主题**：在 [`src/config/site.ts`](src/config/site.ts) 中修改 `defaultTheme`（`'light' | 'dark' | 'system'`）、`accentColor` 与可选的 `accentColorDark`（支持十六进制颜色或 `rgb()`/`hsl()`/`oklch()`/`oklab()`）。
 - **明暗背景与字体**：编辑 [`src/styles/global.css`](src/styles/global.css)：
   - `:root` 与 `[data-theme="dark"]` 分别控制浅色/暗黑模式下的背景色（`--bg`、`--bg-elevated`）、文字色（`--text`、`--text-muted`）与边框色（`--border`）。
   - `@theme` 中的 `--font-serif` 与 `--font-sans` 控制标题衬线体与正文字体。
@@ -138,6 +138,33 @@ draft: false
 > [!TIP]
 > 每次修改配置或新增作品后，建议运行 `npm run check` 验证分类 ID、图片路径与 Frontmatter 格式是否正确。
 
+## 目录结构
+
+```text
+├── .github/workflows/   # CI 校验与 GitHub Pages 自动部署
+├── public/              # 静态图标与 Logo（favicon.svg / logo.svg）
+├── src/
+│   ├── assets/          # 构建期优化资源（hero.jpg）
+│   ├── components/      # Header / Footer / Seo / Lightbox / WorkCard 等组件
+│   ├── config/site.ts   # 站点信息、主题色、分类、关于页与社交链接配置
+│   ├── content/works/   # 作品集内容目录（每个子目录对应一个作品）
+│   ├── i18n/            # 简体中文与英文界面词典
+│   ├── layouts/         # 基础页面布局（BaseLayout.astro）
+│   ├── lib/             # 作品查询、排序、图片处理、URL 与颜色安全校验
+│   ├── pages/           # 首页、作品列表、作品详情、关于页与 404
+│   ├── scripts/         # 客户端交互脚本（灯箱缩放与列表筛选）
+│   └── styles/          # Tailwind CSS v4 主题变量与正文排版样式
+└── src/content.config.ts # Content Collections Schema 校验规则
+```
+
+## 环境变量
+
+| 变量名 | 默认值 | 说明 |
+| --- | --- | --- |
+| `SITE_URL` | `siteConfig.url` | 站点完整部署域名（用于生成 `canonical`、OpenGraph 图片地址与 `sitemap-index.xml`） |
+| `BASE_PATH` | `'/'` | 部署子路径前缀（如 GitHub Project Pages 的 `/Portfoilo`） |
+| `ASTRO_TELEMETRY_DISABLED` | 未设置 | 设为 `1` 可禁用 Astro CLI 遥测（CI 与受限沙箱环境推荐开启） |
+
 ## 部署
 
 ### GitHub Pages（内置自动部署）
@@ -146,7 +173,7 @@ draft: false
 
 1. 将代码推送到你的 GitHub 仓库 `main` 分支。
 2. 打开仓库的 **Settings → Pages**，将 **Source** 设置为 **GitHub Actions**。
-3. 工作流会自动设置 `SITE_URL` 与 `BASE_PATH`（默认适配 `https://<owner>.github.io/<repo>/` 子路径）并完成构建与发布。若使用 `<owner>.github.io` 根域名仓库，可将工作流中的 `BASE_PATH` 改为 `/`。
+3. 工作流通过 `actions/configure-pages` 自动解析 `SITE_URL` 与 `BASE_PATH`，同时兼容项目子路径（`https://<owner>.github.io/<repo>/`）、用户根仓库（`<owner>.github.io`）以及自定义域名。
 
 ### Vercel / Cloudflare Pages
 
@@ -155,6 +182,11 @@ draft: false
 - **Build command**：`npm run build`
 - **Output directory**：`dist`
 - **Environment variable**：建议配置 `SITE_URL=https://你的域名`（用于生成正确的 `canonical`、`og:image` 与 `sitemap-index.xml`）。
+
+## 贡献与安全
+
+- 贡献流程与提交规范请参阅 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+- 安全策略、漏洞上报方式以及静态部署推荐 HTTP 安全响应头请参阅 [`SECURITY.md`](SECURITY.md)。项目在构建期与客户端均对外部链接协议（仅允许 `http:` / `https:` / `mailto:` / `tel:` 及站内路径）与主题颜色值执行校验，避免非法协议或样式注入风险。
 
 ## 开源协议
 

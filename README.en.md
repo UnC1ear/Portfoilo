@@ -9,7 +9,7 @@ A **zero-backend, open-source static portfolio system** built with **Astro**, **
 - **Pure Static & Zero Maintenance**: Works live as self-contained folders under Astro Content Collections (`index.md` + local images). No database or backend server required.
 - **Build-Time Image Optimization**: Local images and the hero banner are automatically converted to responsive WebP / AVIF assets during build; remote image URLs are also supported.
 - **Curated Gallery Experience**: Fullscreen hero banner, selected works on the home page, category filtering, real-time keyword/tag search, and curated/chronological sorting synchronized to URL query parameters.
-- **Dedicated Work Pages & Fullscreen Lightbox**: Each work gets its own route (`/works/<slug>`) with full Markdown prose, multi-image gallery support with automatic cover deduplication, and an accessible `<dialog>` lightbox (keyboard navigation `←`/`→`/`Esc`, zoom `+`/`-`/`0`/click, drag-to-pan, and touch swipe).
+- **Dedicated Work Pages & Fullscreen Lightbox**: Each work gets its own route (`/works/<slug>`) with full Markdown prose, multi-image gallery support with automatic cover deduplication, and an accessible `<dialog>` lightbox (keyboard navigation `←`/`→`/`Esc`, zoom via mouse wheel / `+`/`-`/`0`/click, drag-to-pan, and touch swipe).
 - **Light & Dark Themes + Config-Driven Customization**: Warm museum-paper light theme and deep charcoal dark theme with flash-free initialization. Switch UI language (`zh-CN` / `en`), default theme, accent color, and categories from a single config file.
 - **SEO & Accessibility**: Generates `sitemap-index.xml` and OpenGraph / Twitter meta tags automatically, with visible focus indicators and `prefers-reduced-motion` support.
 
@@ -120,12 +120,12 @@ Write your detailed work notes here using standard Markdown.
 
 ### 1. Replace Visual Assets (Hero / Logo / Favicon)
 
-- **Hero Banner**: Replace [`src/assets/hero.jpg`](src/assets/hero.jpg) directly (keep it under `src/assets/` so Astro generates optimized WebP/AVIF assets; if you change the file extension, update `import heroImage` in `src/pages/index.astro` and `src/components/Seo.astro`).
+- **Hero Banner**: Replace [`src/assets/hero.jpg`](src/assets/hero.jpg) directly (keep it under `src/assets/` so Astro generates optimized WebP/AVIF assets; if you change the file extension, update `import defaultHeroImage` in [`src/lib/image.ts`](src/lib/image.ts)).
 - **Navbar Logo & Favicon**: Replace [`public/logo.svg`](public/logo.svg) and [`public/favicon.svg`](public/favicon.svg).
 
 ### 2. Customize Theme Colors & Typography
 
-- **Accent Color & Default Mode**: Update `defaultTheme` (`'light' | 'dark' | 'system'`) and `accentColor` in [`src/config/site.ts`](src/config/site.ts).
+- **Accent Color & Default Mode**: Update `defaultTheme` (`'light' | 'dark' | 'system'`), `accentColor`, and optional `accentColorDark` in [`src/config/site.ts`](src/config/site.ts) (supports hex colors or `rgb()`/`hsl()`/`oklch()`/`oklab()`).
 - **Surface Palette & Fonts**: Edit [`src/styles/global.css`](src/styles/global.css):
   - `:root` and `[data-theme="dark"]` define background (`--bg`, `--bg-elevated`), text (`--text`, `--text-muted`), and border (`--border`) tokens for light and dark modes.
   - `--font-serif` and `--font-sans` inside `@theme` control heading and body font stacks.
@@ -138,6 +138,33 @@ Write your detailed work notes here using standard Markdown.
 > [!TIP]
 > Run `npm run check` after editing config or adding works to catch invalid category IDs, missing images, or frontmatter schema errors early.
 
+## Project Structure
+
+```text
+├── .github/workflows/   # CI validation & GitHub Pages deployment
+├── public/              # Static icons & brand mark (favicon.svg / logo.svg)
+├── src/
+│   ├── assets/          # Build-time optimized assets (hero.jpg)
+│   ├── components/      # Header, Footer, Seo, Lightbox, WorkCard, etc.
+│   ├── config/site.ts   # Site metadata, theme colors, categories, about & socials
+│   ├── content/works/   # Portfolio entries (one directory per work)
+│   ├── i18n/            # Simplified Chinese & English UI dictionaries
+│   ├── layouts/         # Base page layout (BaseLayout.astro)
+│   ├── lib/             # Work queries, sorting, image helpers, URL & color validation
+│   ├── pages/           # Home, Works archive, Work detail, About, and 404
+│   ├── scripts/         # Client scripts (lightbox zoom/pan & archive filtering)
+│   └── styles/          # Tailwind CSS v4 theme tokens & prose typography
+└── src/content.config.ts # Content Collections Zod schema
+```
+
+## Environment Variables
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `SITE_URL` | `siteConfig.url` | Production origin for `canonical`, OpenGraph image URLs, and `sitemap-index.xml` |
+| `BASE_PATH` | `'/'` | Sub-path prefix for deployments such as GitHub Project Pages (`/Portfoilo`) |
+| `ASTRO_TELEMETRY_DISABLED` | unset | Set to `1` to disable Astro CLI telemetry (recommended in CI and restricted environments) |
+
 ## Deployment
 
 ### GitHub Pages (Built-in Workflow)
@@ -146,7 +173,7 @@ The repository includes [`.github/workflows/deploy-pages.yml`](.github/workflows
 
 1. Push your repository to GitHub on the `main` branch.
 2. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. The workflow sets `SITE_URL` and `BASE_PATH` automatically for `https://<owner>.github.io/<repo>/`. If deploying to a root `<owner>.github.io` repository, set `BASE_PATH` to `/`.
+3. The workflow automatically resolves `SITE_URL` and `BASE_PATH` via `actions/configure-pages`, supporting project pages (`https://<owner>.github.io/<repo>/`), root `<owner>.github.io` sites, and custom domains out of the box.
 
 ### Vercel / Cloudflare Pages
 
@@ -155,6 +182,11 @@ Works out of the box on static hosting platforms:
 - **Build command**: `npm run build`
 - **Output directory**: `dist`
 - **Environment variable**: Set `SITE_URL=https://your-domain.com` so canonical links, OpenGraph image URLs, and `sitemap-index.xml` resolve to your domain.
+
+## Contributing & Security
+
+- See [`CONTRIBUTING.md`](CONTRIBUTING.md) for local setup, pre-commit checks, and commit message conventions.
+- See [`SECURITY.md`](SECURITY.md) for vulnerability reporting and recommended static-hosting HTTP security headers. URL protocols (`http:` / `https:` / `mailto:` / `tel:` and safe relative paths) and configured CSS accent colors are validated at build time and in the lightbox script.
 
 ## License
 

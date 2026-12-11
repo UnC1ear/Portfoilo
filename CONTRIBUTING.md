@@ -31,3 +31,30 @@ npm run build
 - `style:` 样式调整（不影响业务逻辑）
 - `refactor:` 代码重构
 - `chore:` 构建脚本、依赖或 CI 配置调整
+
+---
+
+Thank you for your interest in contributing to Portfolio! All contributions are licensed under the **GNU GPL v3.0**.
+
+## Development Setup
+
+1. Ensure **Node.js >= 22** is installed (`.nvmrc` targets Node 24) and follow [`.editorconfig`](.editorconfig) formatting rules (2-space indentation, LF line endings).
+2. Fork the repository, install dependencies, and start the dev server:
+
+```bash
+npm install
+npm run dev
+```
+
+## Pre-PR Checks
+
+Before opening a Pull Request, make sure both checks pass without errors or warnings:
+
+```bash
+npm run check
+npm run build
+```
+
+## Commit Convention
+
+Please follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `chore:`).
