@@ -75,7 +75,7 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   title: 'Atelier Horizon',
   description:
-    '一个面向建筑可视化、空间设计与三维渲染作品的开源静态画廊系统。',
+    '基于 Astro + Tailwind CSS 的零后端开源静态作品集画廊，面向建筑可视化、空间设计与三维渲染展示，内置全屏灯箱、明暗主题与双语。',
   url: 'https://example.com',
   locale: 'zh-CN',
   defaultTheme: 'system',

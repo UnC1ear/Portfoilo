@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-一个基于 **Astro**、**TypeScript** 与 **Tailwind CSS** 构建的**零后端开源静态作品集系统**。适用于建筑可视化、三维渲染、摄影、插画与空间设计等以视觉为核心的个人或工作室展示。
+基于 **Astro**、**TypeScript** 与 **Tailwind CSS** 构建的**零后端开源静态作品集画廊**，内置全屏灯箱、明暗主题与中英双语。适用于建筑可视化、三维渲染、摄影、插画与空间设计等以视觉为核心的个人或工作室展示。
 
 <img width="2560" height="1440" alt="92a565a5976eb15eca836ee0b9bdebbf" src="https://github.com/user-attachments/assets/9dc490f0-5a3b-4066-85b2-6431e0884c4a" />
 <img width="2560" height="1440" alt="dae7941e20453cba3259364e819e5c33" src="https://github.com/user-attachments/assets/f0543f31-5ab7-4c07-8358-04e622096f5c" />

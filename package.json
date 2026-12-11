@@ -1,7 +1,7 @@
 {
   "name": "portfolio",
   "version": "1.0.0",
-  "description": "A clean, zero-backend static portfolio system built with Astro and Tailwind CSS.",
+  "description": "Zero-backend static portfolio & gallery built with Astro and Tailwind CSS, with lightbox, dark mode & i18n.",
   "type": "module",
   "license": "GPL-3.0-only",
   "engines": {

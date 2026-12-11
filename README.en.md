@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-A **zero-backend, open-source static portfolio system** built with **Astro**, **TypeScript**, and **Tailwind CSS**. Designed for architectural visualization, 3D rendering, photography, illustration, and spatial design showcases.
+A **zero-backend, open-source static portfolio & gallery** built with **Astro**, **TypeScript**, and **Tailwind CSS**, featuring a fullscreen lightbox, dark mode, and i18n. Designed for architectural visualization, 3D rendering, photography, illustration, and spatial design showcases.
 
 ## Features
 
