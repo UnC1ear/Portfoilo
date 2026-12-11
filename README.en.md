@@ -4,6 +4,14 @@
 
 A **zero-backend, open-source static portfolio & gallery** built with **Astro**, **TypeScript**, and **Tailwind CSS**, featuring a fullscreen lightbox, dark mode, and i18n. Designed for architectural visualization, 3D rendering, photography, illustration, and spatial design showcases.
 
+| Hero | Selected Works |
+| :---: | :---: |
+| <img alt="Hero" src="https://github.com/user-attachments/assets/9dc490f0-5a3b-4066-85b2-6431e0884c4a" /> | <img alt="Homepage portfolio" src="https://github.com/user-attachments/assets/f0543f31-5ab7-4c07-8358-04e622096f5c" /> |
+
+| Portfolio & Filtering | About |
+| :---: | :---: |
+| <img alt="Portfolio" src="https://github.com/user-attachments/assets/a546c6b0-e7e4-46a9-8bea-4610f511f357" /> | <img alt="About" src="https://github.com/user-attachments/assets/55070f1b-347e-4d6e-98aa-8a986980da77" /> |
+
 ## Features
 
 - **Pure Static & Zero Maintenance**: Works live as self-contained folders under Astro Content Collections (`index.md` + local images). No database or backend server required.
