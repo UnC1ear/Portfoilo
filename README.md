@@ -4,10 +4,10 @@
 
 基于 **Astro**、**TypeScript** 与 **Tailwind CSS** 构建的**零后端开源静态作品集画廊**，内置全屏灯箱、明暗主题与中英双语。适用于建筑可视化、三维渲染、摄影、插画与空间设计等以视觉为核心的个人或工作室展示。
 
-<img width="2560" height="1440" alt="92a565a5976eb15eca836ee0b9bdebbf" src="https://github.com/user-attachments/assets/9dc490f0-5a3b-4066-85b2-6431e0884c4a" />
-<img width="2560" height="1440" alt="dae7941e20453cba3259364e819e5c33" src="https://github.com/user-attachments/assets/f0543f31-5ab7-4c07-8358-04e622096f5c" />
-<img width="2560" height="1440" alt="dc50e93a078c2c87f31d0d89dc4566c0" src="https://github.com/user-attachments/assets/593f0bda-c61e-4653-b331-a51464e35ba5" />
-<img width="2560" height="1440" alt="855e97113d0e1bc4c1414df70ae96bc6" src="https://github.com/user-attachments/assets/55070f1b-347e-4d6e-98aa-8a986980da77" />
+<img width="2560" height="1440" alt="Hero" src="https://github.com/user-attachments/assets/9dc490f0-5a3b-4066-85b2-6431e0884c4a" />
+<img width="2560" height="1440" alt="Homepage portfolio" src="https://github.com/user-attachments/assets/f0543f31-5ab7-4c07-8358-04e622096f5c" />
+<img width="2549" height="1215" alt="Portfolio" src="https://github.com/user-attachments/assets/a546c6b0-e7e4-46a9-8bea-4610f511f357" />
+<img width="2560" height="1440" alt="About" src="https://github.com/user-attachments/assets/55070f1b-347e-4d6e-98aa-8a986980da77" />
 
 ## 特性
 
