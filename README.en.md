@@ -10,7 +10,7 @@ A **zero-backend, open-source static portfolio & gallery** built with **Astro**,
 
 | Portfolio & Filtering | About |
 | :---: | :---: |
-| <img alt="Portfolio" src="https://github.com/user-attachments/assets/a546c6b0-e7e4-46a9-8bea-4610f511f357" /> | <img alt="About" src="https://github.com/user-attachments/assets/55070f1b-347e-4d6e-98aa-8a986980da77" /> |
+| <img alt="Portfolio" src="https://github.com/user-attachments/assets/7fdeb2b8-ae3d-454c-84af-5fa1951b7215" /> | <img alt="About" src="https://github.com/user-attachments/assets/55070f1b-347e-4d6e-98aa-8a986980da77" /> |
 
 ## Features
 
